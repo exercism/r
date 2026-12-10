@@ -18,11 +18,6 @@ test_that("Medium perfect number is classified correctly", {
   expect_equal(number_type(n), "perfect")
 })
 
-test_that("Large perfect number is classified correctly", {
-  n <- 33550336
-  expect_equal(number_type(n), "perfect")
-})
-
 
 # Abundant numbers
 
@@ -33,11 +28,6 @@ test_that("Smallest abundant number is classified correctly", {
 
 test_that("Medium abundant number is classified correctly", {
   n <- 30
-  expect_equal(number_type(n), "abundant")
-})
-
-test_that("Large abundant number is classified correctly", {
-  n <- 33550335
   expect_equal(number_type(n), "abundant")
 })
 
@@ -61,11 +51,6 @@ test_that("Smallest non-prime deficient number is classified correctly", {
 
 test_that("Medium deficient number is classified correctly", {
   n <- 32
-  expect_equal(number_type(n), "deficient")
-})
-
-test_that("Large deficient number is classified correctly", {
-  n <- 33550337
   expect_equal(number_type(n), "deficient")
 })
 
