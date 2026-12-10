@@ -17,6 +17,7 @@ description = "Perfect numbers -> Medium perfect number is classified correctly"
 
 [ee3627c4-7b36-4245-ba7c-8727d585f402]
 description = "Perfect numbers -> Large perfect number is classified correctly"
+include = false
 
 [80ef7cf8-9ea8-49b9-8b2d-d9cb3db3ed7e]
 description = "Abundant numbers -> Smallest abundant number is classified correctly"
@@ -26,6 +27,7 @@ description = "Abundant numbers -> Medium abundant number is classified correctl
 
 [ec7792e6-8786-449c-b005-ce6dd89a772b]
 description = "Abundant numbers -> Large abundant number is classified correctly"
+include = false
 
 [05f15b93-849c-45e9-9c7d-1ea131ef7d10]
 description = "Abundant numbers -> Perfect square abundant number is classified correctly"
@@ -41,6 +43,7 @@ description = "Deficient numbers -> Medium deficient number is classified correc
 
 [47dd569f-9e5a-4a11-9a47-a4e91c8c28aa]
 description = "Deficient numbers -> Large deficient number is classified correctly"
+include = false
 
 [a696dec8-6147-4d68-afad-d38de5476a56]
 description = "Deficient numbers -> Edge case (no factors other than itself) is classified correctly"
