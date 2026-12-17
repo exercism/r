@@ -9,6 +9,8 @@
 
 - [`case_when`][ref-case_when] is helpful in this task.
 - The task can be solved in base R using a series of conditionals, but less elegantly.
+- In R, `:` and `%in%` both have higher precedence than `+`.
+  When checking whether a sum falls within a range, use parentheses around the sum to ensure it is evaluated first.
 
 [ref-switch]: https://stat.ethz.ch/R-manual/R-devel/library/base/html/switch.html
 [ref-recode_values]: https://dplyr.tidyverse.org/reference/recode-and-replace-values.html
