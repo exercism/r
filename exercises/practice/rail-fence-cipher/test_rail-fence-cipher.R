@@ -1,44 +1,52 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/rail-fence-cipher/canonical-data.json
+# File last updated on 2026-12-19
+
 source("./rail-fence-cipher.R")
 library(testthat)
 
-test_that("Encode with two rails", {
+# encode
+
+test_that("encode with two rails", {
   rails <- 2
-  plaintext <- "XOXOXOXOXOXOXOXOXO"
+  msg <- "XOXOXOXOXOXOXOXOXO"
   expected <- "XXXXXXXXXOOOOOOOOO"
-  expect_equal(encode(rails, plaintext), expected)
+  expect_equal(encode(rails, msg), expected)
 })
 
-test_that("Encode with three rails", {
+test_that("encode with three rails", {
   rails <- 3
-  plaintext <- "WEAREDISCOVEREDFLEEATONCE"
+  msg <- "WEAREDISCOVEREDFLEEATONCE"
   expected <- "WECRLTEERDSOEEFEAOCAIVDEN"
-  expect_equal(encode(rails, plaintext), expected)
+  expect_equal(encode(rails, msg), expected)
 })
 
-test_that("Encode with ending in the middle", {
+test_that("encode with ending in the middle", {
   rails <- 4
-  plaintext <- "EXERCISES"
+  msg <- "EXERCISES"
   expected <- "ESXIEECSR"
-  expect_equal(encode(rails, plaintext), expected)
+  expect_equal(encode(rails, msg), expected)
 })
 
-test_that("Decode with three rails", {
+# decode
+
+test_that("decode with three rails", {
   rails <- 3
-  ciphertext <- "TEITELHDVLSNHDTISEIIEA"
+  msg <- "TEITELHDVLSNHDTISEIIEA"
   expected <- "THEDEVILISINTHEDETAILS"
-  expect_equal(decode(rails, ciphertext), expected)
+  expect_equal(decode(rails, msg), expected)
 })
 
-test_that("Decode with five rails", {
+test_that("decode with five rails", {
   rails <- 5
-  ciphertext <- "EIEXMSMESAORIWSCE"
+  msg <- "EIEXMSMESAORIWSCE"
   expected <- "EXERCISMISAWESOME"
-  expect_equal(decode(rails, ciphertext), expected)
+  expect_equal(decode(rails, msg), expected)
 })
 
-test_that("Decode with six rails", {
+test_that("decode with six rails", {
   rails <- 6
-  ciphertext <- "133714114238148966225439541018335470986172518171757571896261"
+  msg <- "133714114238148966225439541018335470986172518171757571896261"
   expected <- "112358132134558914423337761098715972584418167651094617711286"
-  expect_equal(decode(rails, ciphertext), expected)
+  expect_equal(decode(rails, msg), expected)
 })

@@ -1,0 +1,23 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+  rails <- {{ case["input"]["rails"] }}
+  msg <- "{{ case["input"]["msg"] }}"
+  expected <- "{{ case["expected"] }}"
+  expect_equal({{ case["property"] }}(rails, msg), expected)
+})
+{%- endmacro %}
+{% for group in cases %}
+{%- if "cases" in group %}
+# {{ group["description"] }}
+{% for case in group["cases"] %}
+{{ add_test(case) }}
+{% endfor %}
+{%- else %}
+{{ add_test(group) }}
+{% endif %}
+{%- endfor %}

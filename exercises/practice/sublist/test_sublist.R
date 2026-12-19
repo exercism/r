@@ -1,109 +1,113 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/sublist/canonical-data.json
+# File last updated on 2026-12-19
+
 source("./sublist.R")
 library(testthat)
 
-test_that("Empty vectors", {
+test_that("empty lists", {
   vector_one <- c()
   vector_two <- c()
   expect_equal(compare(vector_one, vector_two), "equal")
 })
 
-test_that("Empty vector within non empty vector", {
+test_that("empty list within non empty list", {
   vector_one <- c()
   vector_two <- c(1, 2, 3)
   expect_equal(compare(vector_one, vector_two), "subvector")
 })
 
-test_that("Non empty vector contains empty vector", {
+test_that("non empty list contains empty list", {
   vector_one <- c(1, 2, 3)
   vector_two <- c()
   expect_equal(compare(vector_one, vector_two), "supervector")
 })
 
-test_that("vector equals itself", {
+test_that("list equals itself", {
   vector_one <- c(1, 2, 3)
   vector_two <- c(1, 2, 3)
   expect_equal(compare(vector_one, vector_two), "equal")
 })
 
-test_that("Different vectors", {
+test_that("different lists", {
   vector_one <- c(1, 2, 3)
   vector_two <- c(2, 3, 4)
   expect_equal(compare(vector_one, vector_two), "unequal")
 })
 
-test_that("False start", {
+test_that("false start", {
   vector_one <- c(1, 2, 5)
   vector_two <- c(0, 1, 2, 3, 1, 2, 5, 6)
   expect_equal(compare(vector_one, vector_two), "subvector")
 })
 
-test_that("Consecutive", {
+test_that("consecutive", {
   vector_one <- c(1, 1, 2)
   vector_two <- c(0, 1, 1, 1, 2, 1, 2)
   expect_equal(compare(vector_one, vector_two), "subvector")
 })
 
-test_that("Subvector at start", {
+test_that("sublist at start", {
   vector_one <- c(0, 1, 2)
   vector_two <- c(0, 1, 2, 3, 4, 5)
   expect_equal(compare(vector_one, vector_two), "subvector")
 })
 
-test_that("Subvector in middle", {
+test_that("sublist in middle", {
   vector_one <- c(2, 3, 4)
   vector_two <- c(0, 1, 2, 3, 4, 5)
   expect_equal(compare(vector_one, vector_two), "subvector")
 })
 
-test_that("Subvector at end", {
+test_that("sublist at end", {
   vector_one <- c(3, 4, 5)
   vector_two <- c(0, 1, 2, 3, 4, 5)
   expect_equal(compare(vector_one, vector_two), "subvector")
 })
 
-test_that("At start of supervector", {
+test_that("at start of superlist", {
   vector_one <- c(0, 1, 2, 3, 4, 5)
   vector_two <- c(0, 1, 2)
   expect_equal(compare(vector_one, vector_two), "supervector")
 })
 
-test_that("In middle of supervector", {
+test_that("in middle of superlist", {
   vector_one <- c(0, 1, 2, 3, 4, 5)
   vector_two <- c(2, 3)
   expect_equal(compare(vector_one, vector_two), "supervector")
 })
 
-test_that("At end of supervector", {
+test_that("at end of superlist", {
   vector_one <- c(0, 1, 2, 3, 4, 5)
   vector_two <- c(3, 4, 5)
   expect_equal(compare(vector_one, vector_two), "supervector")
 })
 
-test_that("First vector missing element from second vector", {
+test_that("first list missing element from second list", {
   vector_one <- c(1, 3)
   vector_two <- c(1, 2, 3)
   expect_equal(compare(vector_one, vector_two), "unequal")
 })
 
-test_that("Second vector missing element from first vector", {
+test_that("second list missing element from first list", {
   vector_one <- c(1, 2, 3)
   vector_two <- c(1, 3)
   expect_equal(compare(vector_one, vector_two), "unequal")
 })
 
-test_that("First vector missing additional digits from second vector", {
+test_that("first list missing additional digits from second list", {
   vector_one <- c(1, 2)
   vector_two <- c(1, 22)
   expect_equal(compare(vector_one, vector_two), "unequal")
 })
 
-test_that("Order matters to a vector", {
+test_that("order matters to a list", {
   vector_one <- c(1, 2, 3)
   vector_two <- c(3, 2, 1)
   expect_equal(compare(vector_one, vector_two), "unequal")
 })
 
-test_that("Same digits but different numbers", {
+test_that("same digits but different numbers", {
   vector_one <- c(1, 0, 1)
   vector_two <- c(10, 1)
   expect_equal(compare(vector_one, vector_two), "unequal")

@@ -1,0 +1,24 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] if case["property"] == "consistency" else case["property"] ~ " " ~ case["description"] }}", {
+{%- if case["property"] == "consistency" %}
+  expect_equal("{{ case["input"]["string"] }}" |> encode() |> decode(), "{{ case["expected"] }}")
+{%- else %}
+  expect_equal({{ case["property"] }}("{{ case["input"]["string"] }}"), "{{ case["expected"] }}")
+{%- endif %}
+})
+{%- endmacro %}
+{% for group in cases %}
+{%- if "cases" in group %}
+# {{ group["description"] }}
+{% for case in group["cases"] %}
+{{ add_test(case) }}
+{% endfor %}
+{%- else %}
+{{ add_test(group) }}
+{% endif %}
+{%- endfor %}

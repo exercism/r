@@ -1,0 +1,30 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+{%- if case is error_case %}
+  expect_error(pascals_triangle({{ case["input"]["count"] if case["input"]["count"] is not none else "NULL" }}))
+{%- else %}
+{%- if case["expected"] | length < 3 %}
+  expected <- list({% for row in case["expected"] %}{% if row | length == 1 %}{{ row[0] }}{% else %}c({{ row | join(", ") }}){% endif %}{{ ", " if not loop.last }}{% endfor %})
+{%- else %}
+  expected <- list(
+{%- for row in case["expected"] %}
+    {% if row | length == 1 %}{{ row[0] }}{% else %}c({{ row | join(", ") }}){% endif %}{{ "," if not loop.last }}
+{%- endfor %}
+  )
+{%- endif %}
+  expect_equal(pascals_triangle({{ case["input"]["count"] }}), expected)
+{%- endif %}
+})
+{%- endmacro %}
+{% for case in cases %}
+{{ add_test(case) }}
+{% endfor %}
+# Additional tests for this track
+{% for case in additional_cases %}
+{{ add_test(case) }}
+{% endfor -%}

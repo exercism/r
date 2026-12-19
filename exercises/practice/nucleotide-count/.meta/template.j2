@@ -1,0 +1,34 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+# When comparing lists, all.equal expects the objects to be in the same order
+# This expectation instead checks that a) the set of names are the same and
+# b) each named object is equal
+expect_equal_pairs <- function(object, expected) {
+  expect_equal(sort(names(object)),
+    sort(names(expected)),
+    info = "names in lists differ"
+  )
+  for (name in names(expected)) {
+    expect_equal(object[name], expected[name], info = "list element missing")
+  }
+}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  strand <- "{{ case["input"]["strand"] }}"
+{%- if case is error_case %}
+  expect_error(nucleotide_count(strand))
+{%- else %}
+  expected <- list(
+{%- for key, value in case["expected"].items() %}
+    {{ key }} = {{ value }}{{ "," if not loop.last }}
+{%- endfor %}
+  )
+  expect_equal_pairs(nucleotide_count(strand), expected)
+{%- endif %}
+})
+
+{% endfor %}

@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/swift-scheduling/canonical-data.json
-# File last updated on 2026-07-28
+# File last updated on 2026-12-19
 
 source("./swift-scheduling.R")
 library(testthat)
@@ -89,7 +89,7 @@ test_that("11M in the eleventh month translates to the first workday of the elev
   expect_equal(delivery_date(start, description), expected)
 })
 
-test_that("4M in the ninth month translates to the first workday of the fourth month of next year", {
+test_that("4M in the eleventh month translates to the first workday of the fourth month of next year", {
   start <- "2019-11-18T15:15:00"
   description <- "4M"
   expected <- "2020-04-01T08:00:00"

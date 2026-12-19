@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/pig-latin/canonical-data.json
-# File last updated on 2026-11-15
+# File last updated on 2026-12-19
 
 source("./pig-latin.R")
 library(testthat)
@@ -101,5 +101,8 @@ test_that("y as second letter in two letter word", {
 
 # phrases are translated
 test_that("a whole phrase", {
-  expect_equal(translate("why do squids enjoy xrays"), "ywhay oday idssquay enjoyay xraysay")
+  expect_equal(
+    translate("why do squids enjoy xrays"),
+    "ywhay oday idssquay enjoyay xraysay"
+  )
 })

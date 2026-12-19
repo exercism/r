@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/bob/canonical-data.json
-# File last updated on 2026-07-28
+# File last updated on 2026-12-19
 
 source("./bob.R")
 library(testthat)
@@ -104,8 +104,7 @@ test_that("alternate silence", {
 
 test_that("other whitespace", {
   input <- "
-
- 	"
+ 	"
   expect_equal(bob(input), "Fine. Be that way!")
 })
 

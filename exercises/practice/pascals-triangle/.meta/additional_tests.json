@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "description": "negative rows",
+      "property": "rows",
+      "input": {
+        "count": -1
+      },
+      "expected": {
+        "error": "count must be non-negative"
+      }
+    },
+    {
+      "description": "null/no rows",
+      "property": "rows",
+      "input": {
+        "count": null
+      },
+      "expected": {
+        "error": "count must be provided"
+      }
+    }
+  ]
+}

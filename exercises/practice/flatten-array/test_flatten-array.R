@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/flatten-array/canonical-data.json
-# File last updated on 2026-03-13
+# File last updated on 2026-12-19
 
 source("./flatten-array.R")
 library(testthat)
@@ -35,7 +35,7 @@ test_that("5 level nesting", {
   expect_equal(flatten(inputs), expected)
 })
 
-test_that("6 level nesting", {
+test_that("5 level nesting with multiple nested lists", {
   inputs <- list(1, list(2, list(list(3)), list(4, list(list(5))), 6, 7), 8)
   expected <- c(1, 2, 3, 4, 5, 6, 7, 8)
   expect_equal(flatten(inputs), expected)
@@ -59,7 +59,7 @@ test_that("consecutive null values in the middle of the list are omitted from th
   expect_equal(flatten(inputs), expected)
 })
 
-test_that("6 level nested list with null values", {
+test_that("4 level nested list with null values", {
   inputs <- list(
     0,
     2,
