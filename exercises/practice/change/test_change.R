@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/change/canonical-data.json
-# File last updated on 2026-12-19
+# File last updated on 2026-12-20
 
 source("./change.R")
 library(testthat)
@@ -43,22 +43,10 @@ test_that("change with Lower Elbonia Coins", {
 test_that("large target values", {
   coins <- c(1, 2, 5, 10, 20, 50, 100)
   target <- 999
+  # fmt: skip
   expected <- c(
-    2,
-    2,
-    5,
-    20,
-    20,
-    50,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100
+    2, 2, 5, 20, 20, 50, 100, 100, 100, 100,
+    100, 100, 100, 100, 100
   )
   expect_equal(find_fewest_coins(coins, target), expected)
 })

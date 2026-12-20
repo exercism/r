@@ -18,7 +18,8 @@
 {% endfor -%}
     {%- if case["property"] == "colors" -%}
     test_that("{{ case["description"] }}", {
-    expect_equal(colors, c{{ case["expected"] | list_to_tuple}})
+  {{ macros.vector(case["expected"], prefix="expected <- ", per_line=5, quote=True) }}
+  expect_equal(colors, expected)
     })
     {%- endif -%}
 {%- endfor %}

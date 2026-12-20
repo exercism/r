@@ -4,17 +4,13 @@
 {{ macros.header() }}
 {% for case in cases %}
 test_that("{{ case["description"] }}", {
-{%- if case["expected"] | length > 10 %}
+{%- if case["expected"] | length < 10 %}
+  expect_equal(sieve({{ case["input"]["limit"] }}), {{ macros.vector(case["expected"]) }})
+{%- else %}
   expect_equal(
     sieve({{ case["input"]["limit"] }}),
-    c(
-{%- for row in case["expected"] | batch(14) %}
-      {{ row | join(", ") }}{% if not loop.last %},{% endif %}
-{%- endfor %}
-    )
+    {{ macros.vector(case["expected"], indent=4, per_line=14) }}
   )
-{%- else %}
-  expect_equal(sieve({{ case["input"]["limit"] }}), c({{ case["expected"] | join(", ") }}))
 {%- endif %}
 })
 {% endfor -%}

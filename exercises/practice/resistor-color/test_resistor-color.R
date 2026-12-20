@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/resistor-color/canonical-data.json
-# File last updated on 2026-03-20
+# File last updated on 2026-12-20
 
 source("./resistor-color.R")
 library(testthat)
@@ -24,19 +24,10 @@ test_that("Orange", {
 })
 
 test_that("Colors", {
-  expect_equal(
-    colors,
-    c(
-      'black',
-      'brown',
-      'red',
-      'orange',
-      'yellow',
-      'green',
-      'blue',
-      'violet',
-      'grey',
-      'white'
-    )
+  # fmt: skip
+  expected <- c(
+    "black", "brown", "red", "orange", "yellow",
+    "green", "blue", "violet", "grey", "white"
   )
+  expect_equal(colors, expected)
 })
