@@ -1,0 +1,43 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- set funcs = {
+  "scores": "scores_list",
+  "latest": "latest",
+  "personalBest": "personal_best",
+  "personalTopThree": "personal_top_three",
+} -%}
+{%- set after = {
+  "latestAfterTopThree": ["personal_top_three", "latest"],
+  "scoresAfterTopThree": ["personal_top_three", "scores_list"],
+  "latestAfterBest": ["personal_best", "latest"],
+  "scoresAfterBest": ["personal_best", "scores_list"],
+} -%}
+{%- macro rvec(value) -%}
+{%- if value is sequence -%}c({{ value | join(", ") }}){%- else -%}{{ value }}{%- endif -%}
+{%- endmacro %}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+  scores <- {{ rvec(case["input"]["scores"]) }}
+  expected <- {{ rvec(case["expected"]) }}
+{%- if case["property"] in after %}
+  {{ after[case["property"]][0] }}(scores)
+  expect_equal({{ after[case["property"]][1] }}(scores), expected)
+{%- else %}
+  expect_equal({{ funcs[case["property"]] }}(scores), expected)
+{%- endif %}
+})
+{%- endmacro %}
+{% for group in cases %}
+{%- if "cases" in group %}
+# {{ group["description"] }}
+{% for case in group["cases"] %}
+{{ add_test(case) }}
+{% endfor %}
+{%- else %}
+{{ add_test(group) }}
+{% endif %}
+{%- endfor %}

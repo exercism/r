@@ -1,0 +1,20 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+  expect_equal(
+    handshake({{ case["input"]["number"] }}),
+    c({% for a in case["expected"] %}"{{ a }}"{{ ", " if not loop.last }}{% endfor %})
+  )
+})
+{%- endmacro %}
+{% for case in cases %}
+{{ add_test(case) }}
+{% endfor %}
+# Additional tests for this track
+{% for case in additional_cases %}
+{{ add_test(case) }}
+{% endfor -%}

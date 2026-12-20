@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/protein-translation/canonical-data.json
-# File last updated on 2026-03-13
+# File last updated on 2026-12-19
 
 source("./protein-translation.R")
 library(testthat)
@@ -123,7 +123,7 @@ test_that("Non-existing codon can't translate", {
   expect_error(translate("AAA"))
 })
 
-test_that("Unknown amino acids, not part of a codon, can't translate", {
+test_that("Unknown nucleotides, not part of a codon, can't translate", {
   expect_error(translate("XYZ"))
 })
 

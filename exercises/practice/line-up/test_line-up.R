@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/line-up/canonical-data.json
-# File last updated on 2026-09-02
+# File last updated on 2026-12-19
 
 source("./line-up.R")
 library(testthat)
@@ -113,7 +113,7 @@ test_that("format exceptional ordinal numeral 62", {
     "Nayra, you are the 62nd customer we serve today. Thank you!"
   )
 })
-test_that("format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12", {
+test_that("format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12", {
   expect_equal(
     line_up("Ugo", 72),
     "Ugo, you are the 72nd customer we serve today. Thank you!"
@@ -125,7 +125,7 @@ test_that("format exceptional ordinal numeral 91 ending in st even though it is 
     "Boris, you are the 91st customer we serve today. Thank you!"
   )
 })
-test_that("format exceptional ordinal numeral 100", {
+test_that("format non-exceptional ordinal numeral 100", {
   expect_equal(
     line_up("John", 100),
     "John, you are the 100th customer we serve today. Thank you!"

@@ -1,0 +1,13 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  vector_one <- c({{ case["input"]["listOne"] | join(", ") }})
+  vector_two <- c({{ case["input"]["listTwo"] | join(", ") }})
+  expect_equal(compare(vector_one, vector_two), "{{ case["expected"] | replace("list", "vector") }}")
+})
+
+{% endfor %}

@@ -381,7 +381,7 @@ def generate_exercise(env: Environment, spec_path: Path, exercise: Path, check: 
             spec[plugins_name] = plugins_module
         logger.debug(f"{slug}: attempting render")
         rendered = template.render(**spec)
-        with NamedTemporaryFile("w", delete=False) as tmp:
+        with NamedTemporaryFile("w", suffix=".R", delete=False) as tmp:
             logger.debug(f"{slug}: writing render to tmp file {tmp.name}")
             tmpfile = Path(tmp.name)
             tmp.write(rendered)

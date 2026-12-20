@@ -1,0 +1,12 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  colors <- c({% for c in case["input"]["colors"] %}"{{ c }}"{{ ", " if not loop.last }}{% endfor %})
+  expect_equal(label(colors), "{{ case["expected"]["value"] }} {{ case["expected"]["unit"] }}")
+})
+
+{% endfor %}

@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/hamming/canonical-data.json
-# File last updated on 2026-03-11
+# File last updated on 2026-12-19
 
 source("./hamming.R")
 library(testthat)
@@ -47,13 +47,13 @@ test_that("disallow second strand longer", {
   expect_error(hamming(strand1, strand2))
 })
 
-test_that("disallow left empty strand", {
+test_that("disallow empty first strand", {
   strand1 <- ""
   strand2 <- "G"
   expect_error(hamming(strand1, strand2))
 })
 
-test_that("disallow right empty strand", {
+test_that("disallow empty second strand", {
   strand1 <- "G"
   strand2 <- ""
   expect_error(hamming(strand1, strand2))

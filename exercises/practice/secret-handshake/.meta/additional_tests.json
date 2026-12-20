@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "description": "do nothing if lower 5 bits not set",
+      "property": "commands",
+      "input": {
+        "number": 32
+      },
+      "expected": []
+    }
+  ]
+}
