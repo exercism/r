@@ -1,0 +1,22 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+  moment <- as.POSIXct("{{ case["input"]["moment"] | replace("T", " ") }}", tz = "UTC")
+  expected <- as.POSIXct("{{ case["expected"] | replace("T", " ") }}", tz = "UTC")
+  expect_equal(add_gigasecond(moment), expected)
+})
+{%- endmacro %}
+{% for group in cases %}
+{%- if "cases" in group %}
+# {{ group["description"] }}
+{% for case in group["cases"] %}
+{{ add_test(case) }}
+{% endfor %}
+{%- else %}
+{{ add_test(group) }}
+{% endif %}
+{%- endfor %}
