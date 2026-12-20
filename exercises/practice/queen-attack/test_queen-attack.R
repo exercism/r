@@ -1,3 +1,7 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/queen-attack/canonical-data.json
+# File last updated on 2026-12-19
+
 source("./queen-attack.R")
 library(testthat)
 
@@ -77,9 +81,7 @@ test_that("can attack on fourth diagonal", {
   expect_true(can_attack(queen1, queen2))
 })
 
-# cannot attack if falling diagonals are only the same when reflected
-# across the longest falling diagonal
-test_that("cannot attack", {
+test_that("cannot attack if falling diagonals are only the same when reflected across the longest falling diagonal", {
   queen1 <- create(4, 1)
   queen2 <- create(2, 5)
   expect_false(can_attack(queen1, queen2))

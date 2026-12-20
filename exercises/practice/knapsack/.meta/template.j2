@@ -1,0 +1,16 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  items <- list(
+{%- for item in case["input"]["items"] %}
+    list(weight = {{ item["weight"] }}, value = {{ item["value"] }}){{ "," if not loop.last }}
+{%- endfor %}
+  )
+  expect_equal(maximum_value({{ case["input"]["maximumWeight"] }}, items), {{ case["expected"] }})
+})
+
+{% endfor %}

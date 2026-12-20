@@ -1,0 +1,16 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  expected <- list(
+{%- for triplet in case["expected"] %}
+    c({{ triplet | join(", ") }}){{ "," if not loop.last }}
+{%- endfor %}
+  )
+  expect_equal(pythagorean_triplet({{ case["input"]["n"] }}), expected)
+})
+
+{% endfor %}
