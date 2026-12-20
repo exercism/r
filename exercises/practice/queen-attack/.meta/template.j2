@@ -1,0 +1,34 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+{%- if case["property"] == "create" %}
+  row <- {{ case["input"]["queen"]["position"]["row"] }}
+  col <- {{ case["input"]["queen"]["position"]["column"] }}
+{%- if case is error_case %}
+  expect_error(create(row, col))
+{%- else %}
+  expect_no_error(create(row, col))
+{%- endif %}
+{%- else %}
+{%- set w = case["input"]["white_queen"]["position"] %}
+{%- set b = case["input"]["black_queen"]["position"] %}
+  queen1 <- create({{ w["row"] }}, {{ w["column"] }})
+  queen2 <- create({{ b["row"] }}, {{ b["column"] }})
+  expect_{{ case["expected"] | lower }}(can_attack(queen1, queen2))
+{%- endif %}
+})
+{%- endmacro %}
+{% for group in cases %}
+{%- if "cases" in group %}
+# {{ group["description"] }}
+{% for case in group["cases"] %}
+{{ add_test(case) }}
+{% endfor %}
+{%- else %}
+{{ add_test(group) }}
+{% endif %}
+{%- endfor %}

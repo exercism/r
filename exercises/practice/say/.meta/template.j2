@@ -1,0 +1,18 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+{%- if case is error_case %}
+  expect_error(say({{ case["input"]["number"] }}), "{{ case["expected"]["error"] }}")
+{%- else %}
+  expect_equal(
+    say({{ case["input"]["number"] }}),
+    "{{ case["expected"] }}"{{ " # nolint" if case["expected"] | length > 120 }}
+  )
+{%- endif %}
+})
+
+{% endfor %}

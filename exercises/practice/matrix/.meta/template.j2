@@ -1,0 +1,14 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- set funcs = {"row": "matrix_row", "column": "matrix_col"} -%}
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  input <- "{{ case["input"]["string"] | replace("\n", "\\n") }}"
+  expected <- c({{ case["expected"] | join(", ") }})
+  expect_equal({{ funcs[case["property"]] }}(input, {{ case["input"]["index"] }}), expected)
+})
+
+{% endfor %}

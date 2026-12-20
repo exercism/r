@@ -1,0 +1,25 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+  expected <- c(
+{%- for line in case["expected"] %}
+    "{{ line }}"{{ "," if not loop.last }}{{ " # nolint" if line | length > 120 }}
+{%- endfor %}
+  )
+  expect_equal(recite({{ case["input"]["startVerse"] }}, {{ case["input"]["endVerse"] }}), expected)
+})
+{%- endmacro %}
+{% for group in cases %}
+{%- if "cases" in group %}
+# {{ group["description"] }}
+{% for case in group["cases"] %}
+{{ add_test(case) }}
+{% endfor %}
+{%- else %}
+{{ add_test(group) }}
+{% endif %}
+{%- endfor %}

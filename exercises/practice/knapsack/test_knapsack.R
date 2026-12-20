@@ -1,8 +1,13 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/knapsack/canonical-data.json
+# File last updated on 2026-12-19
+
 source("./knapsack.R")
 library(testthat)
 
 test_that("no items", {
-  expect_equal(maximum_value(100, list()), 0)
+  items <- list()
+  expect_equal(maximum_value(100, items), 0)
 })
 
 test_that("one item, too heavy", {

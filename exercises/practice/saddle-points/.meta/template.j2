@@ -1,0 +1,31 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{% for case in cases -%}
+{%- set m = case["input"]["matrix"] -%}
+{%- set points = case["expected"] | sort(attribute="row,column") -%}
+test_that("{{ case["description"] }}", {
+{%- if m[0] | length == 0 %}
+  input <- matrix(nrow = 0, ncol = 0)
+{%- else %}
+  input <- matrix(
+    c({% for row in m %}{{ row | join(", ") }}{{ ", " if not loop.last }}{% endfor %}),
+    nrow = {{ m | length }},
+    ncol = {{ m[0] | length }},
+    byrow = TRUE
+  )
+{%- endif %}
+{%- if points | length == 0 %}
+  expected <- data.frame(row = numeric(), col = numeric())
+{%- else %}
+  expected <- data.frame(
+    row = c({{ points | map(attribute="row") | join(", ") }}),
+    col = c({{ points | map(attribute="column") | join(", ") }})
+  )
+{%- endif %}
+  expect_equal(saddle_point(input), expected)
+})
+
+{% endfor %}
