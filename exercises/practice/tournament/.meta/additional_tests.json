@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "description": "an empty line",
+      "property": "tally",
+      "input": {
+        "rows": [
+          "Allegoric Alaskans;Blithering Badgers;loss",
+          "Devastating Donkeys;Allegoric Alaskans;loss",
+          "",
+          "Courageous Californians;Blithering Badgers;draw",
+          "Allegoric Alaskans;Courageous Californians;win"
+        ]
+      },
+      "expected": [
+        "Team                           | MP |  W |  D |  L |  P",
+        "Allegoric Alaskans             |  3 |  2 |  0 |  1 |  6",
+        "Blithering Badgers             |  2 |  1 |  1 |  0 |  4",
+        "Courageous Californians        |  2 |  0 |  1 |  1 |  1",
+        "Devastating Donkeys            |  1 |  0 |  0 |  1 |  0"
+      ]
+    },
+    {
+      "description": "wrong separator used",
+      "property": "tally",
+      "input": {
+        "rows": [
+          "Allegoric Alaskans;Blithering Badgers;loss",
+          "Devastating Donkeys;Allegoric Alaskans;loss",
+          "Courageous Californians;Blithering Badgers;draw",
+          "Devastating Donkeys@Courageous Californians;draw",
+          "Allegoric Alaskans;Courageous Californians;win"
+        ]
+      },
+      "expected": [
+        "Team                           | MP |  W |  D |  L |  P",
+        "Allegoric Alaskans             |  3 |  2 |  0 |  1 |  6",
+        "Blithering Badgers             |  2 |  1 |  1 |  0 |  4",
+        "Courageous Californians        |  2 |  0 |  1 |  1 |  1",
+        "Devastating Donkeys            |  1 |  0 |  0 |  1 |  0"
+      ]
+    },
+    {
+      "description": "too many separators",
+      "property": "tally",
+      "input": {
+        "rows": [
+          "Allegoric Alaskans;Blithering Badgers;loss",
+          "Devastating Donkeys;Courageous Californians;draw;5",
+          "Devastating Donkeys;Allegoric Alaskans;loss",
+          "Courageous Californians;Blithering Badgers;draw",
+          "Allegoric Alaskans;Courageous Californians;win"
+        ]
+      },
+      "expected": [
+        "Team                           | MP |  W |  D |  L |  P",
+        "Allegoric Alaskans             |  3 |  2 |  0 |  1 |  6",
+        "Blithering Badgers             |  2 |  1 |  1 |  0 |  4",
+        "Courageous Californians        |  2 |  0 |  1 |  1 |  1",
+        "Devastating Donkeys            |  1 |  0 |  0 |  1 |  0"
+      ]
+    },
+    {
+      "description": "invalid match result",
+      "property": "tally",
+      "input": {
+        "rows": [
+          "Allegoric Alaskans;Blithering Badgers;loss",
+          "Devastating Donkeys;Allegoric Alaskans;loss",
+          "Courageous Californians;Blithering Badgers;draw",
+          "Allegoric Alaskans;Courageous Californians;win",
+          "Devastating Donkeys;Allegoric Alaskans;dra"
+        ]
+      },
+      "expected": [
+        "Team                           | MP |  W |  D |  L |  P",
+        "Allegoric Alaskans             |  3 |  2 |  0 |  1 |  6",
+        "Blithering Badgers             |  2 |  1 |  1 |  0 |  4",
+        "Courageous Californians        |  2 |  0 |  1 |  1 |  1",
+        "Devastating Donkeys            |  1 |  0 |  0 |  1 |  0"
+      ]
+    }
+  ]
+}

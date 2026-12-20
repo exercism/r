@@ -1,0 +1,55 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{#- a character vector: one line for a single value, else one value per line -#}
+{%- macro strings(values, indent) -%}
+{%- if values | length == 0 -%}
+character(0)
+{%- elif values | length == 1 -%}
+c("{{ values[0] }}")
+{%- else -%}
+c(
+{%- for v in values %}
+{{ " " * (indent + 2) }}"{{ v }}"{{ "," if not loop.last }}
+{%- endfor %}
+{{ " " * indent }})
+{%- endif -%}
+{%- endmacro %}
+
+{%- macro add_test(case) -%}
+{#- the canonical table, minus its header, as a list of [team, MP, W, D, L, P] -#}
+{%- set table = [] -%}
+{%- for line in case["expected"][1:] -%}
+{%- set _ = table.append(line.split("|") | map("trim") | list) -%}
+{%- endfor -%}
+test_that("{{ case["description"] }}", {
+  input <- {{ strings(case["input"]["rows"], 2) }}
+  expect_equal(
+    tournament(input),
+    data.frame(
+{%- if table | length == 0 %}
+      Team = character(0),
+      MP = numeric(0),
+      W = numeric(0),
+      D = numeric(0),
+      L = numeric(0),
+      P = numeric(0)
+{%- else %}
+      Team = {{ strings(table | map(attribute=0) | list, 6) }},
+{%- for column in ["MP", "W", "D", "L", "P"] %}
+      {{ column }} = c({{ table | map(attribute=loop.index) | join(", ") }}){{ "," if not loop.last }}
+{%- endfor %}
+{%- endif %}
+    )
+  )
+})
+{%- endmacro %}
+{% for case in cases %}
+{{ add_test(case) }}
+{% endfor %}
+# Additional tests for this track
+{% for case in additional_cases %}
+{{ add_test(case) }}
+{% endfor -%}

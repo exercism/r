@@ -1,0 +1,27 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case, description) -%}
+{%- set input = case["input"] -%}
+test_that("{{ description }}", {
+  robbo <- new_robot(c({{ input["position"]["x"] }}, {{ input["position"]["y"] }}), "{{ input["direction"] | upper }}")
+{%- if case["property"] == "class" %}
+  expect_s3_class(robbo, "{{ case["expected"] }}")
+{%- else %}
+{%- if case["property"] == "move" %}
+  robbo <- move(robbo, "{{ input["instructions"] }}")
+{%- endif %}
+  expect_equal(robbo$coordinates, c({{ case["expected"]["position"]["x"] }}, {{ case["expected"]["position"]["y"] }}))
+  expect_equal(robbo$direction, "{{ case["expected"]["direction"] | upper }}")
+{%- endif %}
+})
+{%- endmacro %}
+{% for group in cases %}{% for case in group["cases"] %}
+{{ add_test(case, group["description"] ~ " -> " ~ case["description"]) }}
+{% endfor %}{% endfor %}
+# Additional tests for this track
+{% for case in additional_cases %}
+{{ add_test(case, case["description"]) }}
+{% endfor -%}

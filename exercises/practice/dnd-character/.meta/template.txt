@@ -1,0 +1,3 @@
+No template: most tests check random rolls (ability scores, character stats),
+which canonical data cannot express. Only the modifier cases are deterministic,
+so the test file is maintained by hand.

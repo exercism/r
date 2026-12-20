@@ -1,0 +1,33 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro clock(c) -%}
+new_clock({{ c["hour"] }}, {{ c["minute"] }})
+{%- endmacro %}
+{% for group in cases %}{% for case in group["cases"] %}
+{%- set input = case["input"] %}
+test_that("{{ case["description"][0] | upper }}{{ case["description"][1:] }}", {
+{%- if case["property"] == "create" %}
+  clock <- {{ clock(input) }}
+  expect_equal(display(clock), "{{ case["expected"] }}")
+{%- elif case["property"] == "add" %}
+  clock <- {{ clock(input) }}
+  added_clock <- add(clock, {{ input["value"] }})
+  expect_equal(display(added_clock), "{{ case["expected"] }}")
+{%- elif case["property"] == "subtract" %}
+  clock <- {{ clock(input) }}
+  subtracted_clock <- subtract(clock, {{ input["value"] }})
+  expect_equal(display(subtracted_clock), "{{ case["expected"] }}")
+{%- else %}
+  clock1 <- {{ clock(input["clock1"]) }}
+  clock2 <- {{ clock(input["clock2"]) }}
+{%- if case["expected"] %}
+  expect_equal(clock1, clock2)
+{%- else %}
+  expect_false(clock1 == clock2)
+{%- endif %}
+{%- endif %}
+})
+{% endfor %}{% endfor -%}
