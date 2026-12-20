@@ -39,3 +39,27 @@ library(testthat)
 {{ set }} = {{ class_name }}()
 {%- endif %}
 {%- endmacro %}
+
+{#
+  Write values as an R vector, c(...).
+  Usage, at the start of a statement or an argument:
+      {{ macros.vector(values, prefix="expected <- ", indent=2) }}
+  Fewer than `min_wrap` values: one line, e.g. expected <- c(1, 2, 3).
+  Otherwise the values are wrapped `per_line` to a line, and a preceding
+  `# fmt: skip` stops air from putting each value on its own line.
+  `indent` is the column the caller's line starts at.
+  `quote=True` wraps each value in double quotes.
+#}
+{% macro vector(values, prefix="", indent=2, per_line=10, min_wrap=10, quote=False) -%}
+{%- set q = '"' if quote else "" -%}
+{%- if values | length < min_wrap -%}
+{{ prefix }}c({% for v in values %}{{ q }}{{ v }}{{ q }}{{ ", " if not loop.last }}{% endfor %})
+{%- else -%}
+# fmt: skip
+{{ " " * indent }}{{ prefix }}c(
+{%- for row in values | batch(per_line) %}
+{{ " " * (indent + 2) }}{% for v in row %}{{ q }}{{ v }}{{ q }}{{ ", " if not loop.last }}{% endfor %}{{ "," if not loop.last }}
+{%- endfor %}
+{{ " " * indent }})
+{%- endif -%}
+{%- endmacro %}
