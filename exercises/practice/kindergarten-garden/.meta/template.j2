@@ -1,0 +1,30 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- set plant_names = {
+  "radishes": "Radish",
+  "clover": "Clover",
+  "grass": "Grass",
+  "violets": "Violet",
+} -%}
+{%- macro add_test(case) -%}
+test_that("{{ case["description"] }}", {
+  garden <- "{{ case["input"]["diagram"] | replace("\n", "\\n") }}"
+  child <- "{{ case["input"]["student"] }}"
+  expected <- c({% for p in case["expected"] %}"{{ plant_names[p] }}"{{ ", " if not loop.last }}{% endfor %})
+  expect_equal(plants(garden, child), expected)
+})
+{%- endmacro %}
+{%- macro walk(items) -%}
+{% for item in items %}
+{%- if "cases" in item %}
+# {{ item["description"] }}
+{{ walk(item["cases"]) }}
+{%- else %}
+{{ add_test(item) }}
+{% endif %}
+{%- endfor %}
+{%- endmacro %}
+{{ walk(cases) }}

@@ -1,0 +1,21 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro rmatrix(m) -%}
+matrix(
+    {{ macros.vector(m | sum(start=[]), indent=4, per_line=m[0] | length, min_wrap=0) }},
+    nrow = {{ m | length }},
+    byrow = TRUE
+  )
+{%- endmacro %}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  input <- {{ rmatrix(case["input"]["matrix"]) }}
+  expected <- {{ rmatrix(case["expected"]) }}
+  expect_equal(tick(input), expected)
+})
+
+{% endfor %}

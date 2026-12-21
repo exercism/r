@@ -1,0 +1,36 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- set predicates = {
+  "fn(x) -> true": "\\(x) TRUE",
+  "fn(x) -> false": "\\(x) FALSE",
+  "fn(x) -> x % 2 == 1": "\\(x) x %% 2 == 1",
+  "fn(x) -> x % 2 == 0": "\\(x) x %% 2 == 0",
+  "fn(x) -> starts_with(x, 'z')": "\\(x) startsWith(x, \"z\")",
+  "fn(x) -> contains(x, 5)": "\\(x) 5 %in% x",
+} -%}
+{%- macro rvalue(values) -%}
+{%- if values | length > 0 and values[0] is sequence and values[0] is not string -%}
+list({% for v in values %}c({{ v | join(", ") }}){{ ", " if not loop.last }}{% endfor %})
+{%- elif values | length > 0 and values[0] is string -%}
+c({% for v in values %}"{{ v }}"{{ ", " if not loop.last }}{% endfor %})
+{%- else -%}
+c({{ values | join(", ") }})
+{%- endif -%}
+{%- endmacro %}
+
+{% for case in cases -%}
+test_that("{{ case["description"] }}", {
+  input <- {{ rvalue(case["input"]["list"]) }}
+  predicate <- {{ predicates[case["input"]["predicate"]] }}
+{%- if case["expected"] | length == 0 %}
+  expect_length({{ case["property"] }}(input, predicate), 0)
+{%- else %}
+  expected <- {{ rvalue(case["expected"]) }}
+  expect_equal({{ case["property"] }}(input, predicate), expected)
+{%- endif %}
+})
+
+{% endfor %}

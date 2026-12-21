@@ -1,0 +1,26 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+test_that("{{ case["property"] }} {{ case["description"] }}", {
+  {{ macros.vector(case["input"]["integers"], prefix="input <- ") }}
+{%- if case is error_case %}
+  expect_error({{ case["property"] }}(input))
+{%- else %}
+  {{ macros.vector(case["expected"], prefix="expected <- ") }}
+  expect_equal({{ case["property"] }}(input), expected)
+{%- endif %}
+})
+{%- endmacro %}
+{% for group in cases %}
+{%- if "cases" in group %}
+# {{ group["description"] }}
+{% for case in group["cases"] %}
+{{ add_test(case) }}
+{% endfor %}
+{%- else %}
+{{ add_test(group) }}
+{% endif %}
+{%- endfor %}

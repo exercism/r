@@ -1,152 +1,131 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/kindergarten-garden/canonical-data.json
+# File last updated on 2026-12-20
+
 source("./kindergarten-garden.R")
 library(testthat)
 
-test_that("partial garden garden with single student", {
+# partial garden
+
+test_that("garden with single student", {
   garden <- "RC\nGG"
   child <- "Alice"
-  expect_equal(
-    plants(garden, child),
-    c("Radish", "Clover", "Grass", "Grass")
-  )
+  expected <- c("Radish", "Clover", "Grass", "Grass")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("partial garden different garden with single student", {
+test_that("different garden with single student", {
   garden <- "VC\nRC"
   child <- "Alice"
-  expect_equal(
-    plants(garden, child),
-    c("Violet", "Clover", "Radish", "Clover")
-  )
+  expected <- c("Violet", "Clover", "Radish", "Clover")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("partial garden garden with two students", {
+test_that("garden with two students", {
   garden <- "VVCG\nVVRC"
   child <- "Bob"
-  expect_equal(
-    plants(garden, child),
-    c("Clover", "Grass", "Radish", "Clover")
-  )
+  expected <- c("Clover", "Grass", "Radish", "Clover")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("partial garden second student s garden", {
+# multiple students for the same garden with three students
+
+test_that("second student's garden", {
   garden <- "VVCCGG\nVVCCGG"
   child <- "Bob"
-  expect_equal(
-    plants(garden, child),
-    c("Clover", "Clover", "Clover", "Clover")
-  )
+  expected <- c("Clover", "Clover", "Clover", "Clover")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("partial garden third student s garden", {
+test_that("third student's garden", {
   garden <- "VVCCGG\nVVCCGG"
   child <- "Charlie"
-  expect_equal(plants(garden, child), c("Grass", "Grass", "Grass", "Grass"))
+  expected <- c("Grass", "Grass", "Grass", "Grass")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for alice first student s garden", {
+# full garden
+
+test_that("for Alice, first student's garden", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Alice"
-  expect_equal(
-    plants(garden, child),
-    c("Violet", "Radish", "Violet", "Radish")
-  )
+  expected <- c("Violet", "Radish", "Violet", "Radish")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for bob second student s garden", {
+test_that("for Bob, second student's garden", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Bob"
-  expect_equal(
-    plants(garden, child),
-    c("Clover", "Grass", "Clover", "Clover")
-  )
+  expected <- c("Clover", "Grass", "Clover", "Clover")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for charlie", {
+test_that("for Charlie", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Charlie"
-  expect_equal(
-    plants(garden, child),
-    c("Violet", "Violet", "Clover", "Grass")
-  )
+  expected <- c("Violet", "Violet", "Clover", "Grass")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for david", {
+test_that("for David", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "David"
-  expect_equal(
-    plants(garden, child),
-    c("Radish", "Violet", "Clover", "Radish")
-  )
+  expected <- c("Radish", "Violet", "Clover", "Radish")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for eve", {
+test_that("for Eve", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Eve"
-  expect_equal(
-    plants(garden, child),
-    c("Clover", "Grass", "Radish", "Grass")
-  )
+  expected <- c("Clover", "Grass", "Radish", "Grass")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for fred", {
+test_that("for Fred", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Fred"
-  expect_equal(
-    plants(garden, child),
-    c("Grass", "Clover", "Violet", "Clover")
-  )
+  expected <- c("Grass", "Clover", "Violet", "Clover")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for ginny", {
+test_that("for Ginny", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Ginny"
-  expect_equal(
-    plants(garden, child),
-    c("Clover", "Grass", "Grass", "Clover")
-  )
+  expected <- c("Clover", "Grass", "Grass", "Clover")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for harriet", {
+test_that("for Harriet", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Harriet"
-  expect_equal(
-    plants(garden, child),
-    c("Violet", "Radish", "Radish", "Violet")
-  )
+  expected <- c("Violet", "Radish", "Radish", "Violet")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for ileana", {
+test_that("for Ileana", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Ileana"
-  expect_equal(
-    plants(garden, child),
-    c("Grass", "Clover", "Violet", "Clover")
-  )
+  expected <- c("Grass", "Clover", "Violet", "Clover")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for joseph", {
+test_that("for Joseph", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Joseph"
-  expect_equal(
-    plants(garden, child),
-    c("Violet", "Clover", "Violet", "Grass")
-  )
+  expected <- c("Violet", "Clover", "Violet", "Grass")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for kincaid second to last student s garden", {
+test_that("for Kincaid, second to last student's garden", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Kincaid"
-  expect_equal(
-    plants(garden, child),
-    c("Grass", "Clover", "Clover", "Grass")
-  )
+  expected <- c("Grass", "Clover", "Clover", "Grass")
+  expect_equal(plants(garden, child), expected)
 })
 
-test_that("full garden for larry last student s garden", {
+test_that("for Larry, last student's garden", {
   garden <- "VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV"
   child <- "Larry"
-  expect_equal(
-    plants(garden, child),
-    c("Grass", "Violet", "Clover", "Violet")
-  )
+  expected <- c("Grass", "Violet", "Clover", "Violet")
+  expect_equal(plants(garden, child), expected)
 })
