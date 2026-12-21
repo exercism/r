@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "description": "arbitrary range within five digit numbers",
+      "property": "largest",
+      "input": {
+        "min": 33740,
+        "max": 58504
+      },
+      "expected": {
+        "value": 3401441043,
+        "factors": [[58201, 58443]]
+      }
+    }
+  ]
+}

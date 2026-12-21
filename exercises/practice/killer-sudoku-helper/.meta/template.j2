@@ -1,0 +1,23 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+{%- set cage = case["input"]["cage"] -%}
+test_that("{{ case["description"] }}", {
+  expected <- list({% for combo in case["expected"] %}{{ macros.vector(combo) }}{{ ", " if not loop.last }}{% endfor %})
+  expect_equal(combinations({{ cage["size"] }}, {{ cage["sum"] }}, {{ macros.vector(cage["exclude"]) }}), expected)
+})
+{%- endmacro %}
+{%- macro walk(items) -%}
+{% for item in items %}
+{%- if "cases" in item %}
+# {{ item["description"] }}
+{{ walk(item["cases"]) }}
+{%- else %}
+{{ add_test(item) }}
+{% endif %}
+{%- endfor %}
+{%- endmacro %}
+{{ walk(cases) }}

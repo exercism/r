@@ -1,0 +1,63 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- set functions = {
+  "real": "real",
+  "imaginary": "imag",
+  "add": "add",
+  "sub": "subtract",
+  "mul": "multiply",
+  "div": "divide",
+  "abs": "absolute",
+  "conjugate": "conjugate",
+  "exp": "exponential",
+} -%}
+{#- results that may not be exact in floating point -#}
+{%- set inexact = ["mul", "div", "abs", "exp"] -%}
+
+{#- canonical data writes some values as expressions: "pi", "e", "ln(2)/2" -#}
+{%- macro number(x) -%}
+{%- if x is string -%}
+{{ "exp(1)" if x == "e" else x | replace("ln(", "log(") | replace("/", " / ") }}
+{%- else -%}
+{{ x }}
+{%- endif -%}
+{%- endmacro %}
+
+{%- macro value(z) -%}
+{%- if z is sequence and z is not string -%}
+create({{ number(z[0]) }}, {{ number(z[1]) }})
+{%- else -%}
+{{ number(z) }}
+{%- endif -%}
+{%- endmacro %}
+
+{%- macro add_test(case) -%}
+{%- set input = case["input"] -%}
+{%- set fn = functions[case["property"]] -%}
+test_that("{{ case["description"] }}", {
+{%- if "z" in input %}
+  z <- {{ value(input["z"]) }}
+  expect_equal({{ fn }}(z), {{ value(case["expected"]) }}
+{%- else %}
+  z1 <- {{ value(input["z1"]) }}
+  z2 <- {{ value(input["z2"]) }}
+  expect_equal({{ fn }}(z1, z2), {{ value(case["expected"]) }}
+{%- endif -%}
+{{ ", tolerance = 1e-4" if case["property"] in inexact }})
+})
+{%- endmacro %}
+
+{%- macro walk(items) -%}
+{% for item in items %}
+{%- if "cases" in item %}
+# {{ item["description"] }}
+{{ walk(item["cases"]) }}
+{%- else %}
+{{ add_test(item) }}
+{% endif %}
+{%- endfor %}
+{%- endmacro %}
+{{ walk(cases) }}

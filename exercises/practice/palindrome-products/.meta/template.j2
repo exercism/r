@@ -1,0 +1,30 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+
+{%- macro add_test(case) -%}
+{%- set expected = case["expected"] -%}
+test_that("{{ case["description"] }}", {
+  input <- list(min = {{ case["input"]["min"] }}, max = {{ case["input"]["max"] }})
+{%- if case is error_case %}
+  expect_error(palindrome_products(input))
+{%- else %}
+  actual <- palindrome_products(input)${{ case["property"] }}
+{%- if expected["value"] is none %}
+  expect_null(actual$value)
+  expect_length(actual$factors, 0)
+{%- else %}
+  expect_equal(actual$value, {{ expected["value"] }})
+  expect_equal(actual$factors, list({% for pair in expected["factors"] %}{{ macros.vector(pair) }}{{ ", " if not loop.last }}{% endfor %}))
+{%- endif %}
+{%- endif %}
+})
+{%- endmacro %}
+{% for case in cases %}
+{{ add_test(case) }}
+{% endfor %}
+# Additional tests for this track
+{% for case in additional_cases %}
+{{ add_test(case) }}
+{% endfor -%}

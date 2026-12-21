@@ -29,7 +29,12 @@ tournament <- function(input) {
   }
   
   results[, 2:6] <- sapply(results[, 2:6], as.numeric)
-  
+
+  # No valid matches: just the (empty) table
+  if (nrow(results) == 1) {
+    return(results[0, , drop = FALSE])
+  }
+
   output <- aggregate(. ~ Team, results[-1, ], sum)
   output <- output[order(-output$P, output$Team), ]
   row.names(output) <- 1:nrow(output)

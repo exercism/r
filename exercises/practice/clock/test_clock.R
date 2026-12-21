@@ -1,3 +1,7 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/tree/main/exercises/clock/canonical-data.json
+# File last updated on 2026-12-20
+
 source("./clock.R")
 library(testthat)
 
@@ -137,7 +141,7 @@ test_that("Add across midnight", {
   expect_equal(display(added_clock), "00:01")
 })
 
-test_that("Add more than one day (1500 min == 25 hrs)", {
+test_that("Add more than one day (1500 min = 25 hrs)", {
   clock <- new_clock(5, 32)
   added_clock <- add(clock, 1500)
   expect_equal(display(added_clock), "06:32")
@@ -185,7 +189,7 @@ test_that("Subtract more than two hours with borrow", {
   expect_equal(display(subtracted_clock), "03:35")
 })
 
-test_that("Subtract more than one day (1500 min == 25 hrs)", {
+test_that("Subtract more than one day (1500 min = 25 hrs)", {
   clock <- new_clock(5, 32)
   subtracted_clock <- subtract(clock, 1500)
   expect_equal(display(subtracted_clock), "04:32")

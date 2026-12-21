@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "description": "Create robot -> class robot",
+      "property": "class",
+      "input": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "direction": "south"
+      },
+      "expected": "robot"
+    }
+  ]
+}
