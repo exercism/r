@@ -266,9 +266,9 @@ def load_canonical(exercise: str, spec_path: Path, test_opts: TestsTOML) -> Type
 
 def load_additional_tests(exercise: Path) -> List[TypeJSON]:
     """
-    Loads additional tests from .meta/additional_tests.json
+    Loads additional tests from .meta/additional-test-cases.json
     """
-    full_path = exercise / ".meta/additional_tests.json"
+    full_path = exercise / ".meta/additional-test-cases.json"
     try:
         with full_path.open() as f:
             data = json.load(f)
