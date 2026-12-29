@@ -40,63 +40,61 @@ If you have a dedicated opinion you are welcome to [write a comment](https://hel
 Please be detailed and include motivations or relevant links to support your opinion.
 
 #### Porting exercises
-See here for more information about [porting an exercise](https://github.com/exercism/docs/blob/master/you-can-help/implement-an-exercise-from-specification.md).
+See here for more information about [porting an exercise](https://exercism.org/docs/building/tracks/practice-exercises).
 Of course you can also add a totally new exercise, but it might be a good idea to first discuss it in one of [our forums](#asking-for-help).
 
 #### Updating an exercise test suite
-Updating the test suite of an existing exercise is a special case because it usually affects all languages. Read more about it [here](https://github.com/exercism/docs/blob/master/contributing-to-language-tracks/README.md#updating-an-exercise-test-suite).
+Updating the test suite of an existing exercise is a special case because it usually affects all languages. See [Test suite](#test-suite) for how the tests are generated.
 Note that the test suite must run within a couple of seconds.
 
 ### Repository structure and conventions
-A general description of all the files and directories can be found [here](https://github.com/exercism/docs/blob/master/contributing-to-language-tracks/README.md#track-anatomy).
+A general description of all the files and directories can be found [here](https://exercism.org/docs/building/tracks).
 
 #### Directory structure
-```bash
-├── .gitignore
-├── .travis.yml
-├── .github
-│ └── stale.yml
-├── config.json
-├── README.md
-└── LICENSE
-├── img
-│ └── icon.png
-├── bin
-│ ├── fetch‐configlet
-│ ├── run_lints.R
-│ └── run_tests.R
-├── docs
-│ ├── ABOUT.md
-│ ├── INSTALLATION.md
-│ ├── LEARNING.md
-│ ├── RESOURCES.md
-│ └── TESTS.md
-└── exercises
-  ├── TRACK_HINTS.md
-  ├── <exercise-name>
-  │ ├── <exercise-name>.R
-  │ ├── example.R
-  │ └── test_<exercise-name>.R
-  ├── <exercise-name>
-  │ ├── <exercise-name>.R
-  │ ├── example.R
-  │ └── test_<exercise-name>.R
-  └── ...
 ```
-- `config.json`: Note that every exercise has to be registered here, with a unique name and a difficulty. The sequence order in this file determines the default order in which the exercises are fetched.
+├── bin              scripts for testing, linting and generating tests
+├── concepts         documents for each concept in the syllabus
+├── config           macros shared by the test templates
+├── docs             track documentation shown on the website
+├── exercises
+│   ├── concept
+│   │   └── <exercise-name>
+│   ├── practice
+│   │   └── <exercise-name>
+│   └── shared       documentation added to every exercise
+├── reference        notes for contributors
+└── config.json
+```
+- `config.json`: Note that every exercise has to be registered here, with a unique name. Practice exercises also need a difficulty, and are sorted by it: run `bin/reorder-exercises` after adding one.
 
 #### Exercise structure
 Each exercise has the following structure:
+```
+<exercise-name>
+├── .docs
+│   ├── instructions.md
+│   └── instructions.append.md
+├── .meta
+│   ├── config.json
+│   ├── example.R
+│   ├── template.j2
+│   └── tests.toml
+├── <exercise-name>.R
+└── test_<exercise-name>.R
+```
 - `<exercise-name>.R` usually contains an empty function declaration, as a starting point for the required solution.
-- `example.R` is the source code of the sample solution.
 - `test_<exercise-name>.R` is the [test suite](#test-suite).
-- `HINTS.md` is an optional file containing instructions and/or hints. It is used together with the respective `description.md` for the exercise from [problem-specifications](https://github.com/exercism/problem-specifications) to build the `README.md` file.
+- `.meta/example.R` is the source code of the sample solution. Concept exercises call this `.meta/exemplar.R`.
+- `.meta/template.j2` and `.meta/tests.toml` are used to generate the test suite of most practice exercises.
+- `.docs/instructions.md` comes from [problem-specifications](https://github.com/exercism/problem-specifications) for most practice exercises, so don't edit it here. Instructions specific to R go in the optional `.docs/instructions.append.md`.
+
+Concept exercises need some other files, described in [How to implement an R concept exercise](reference/implementing-a-concept-exercise.md).
 
 ### Writing an issue
 To report a bug you should [create an issue](https://help.github.com/articles/creating-an-issue/) [here](https://github.com/exercism/r/issues).
 
 ### Writing a pull request
-To fix a bug you should [create a pull request from a fork](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) from [here](https://github.com/exercism/r/pulls). See also [our Git Basics information](https://github.com/exercism/docs/blob/master/contributing/git-basics.md).
+To fix a bug you should [create a pull request from a fork](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) from [here](https://github.com/exercism/r/pulls). See also [Exercism's pull request guide](https://exercism.org/docs/building/github/contributors-pull-request-guide).
 
 ### Development dependencies
 You'll need to have a recent version of [R](https://cran.r-project.org/) installed on your system, as well as the `testthat` package (run `install.packages('testthat')` from the R console to install) in order to run tests.
@@ -107,25 +105,35 @@ Optionally, you may also want to install [pre-commit](https://pre-commit.com/) i
 The example solution doesn't have to be perfect, but should pass all of the tests and ideally also strive for a healthy balance of human readability and computational efficiency.
 
 ### Test suite
-The test suite should be derived from the respective `problem-specifications/exercises/<exercise-name>/canonical-data.json` and comply to some formatting and coding standards (to get an idea you can look at some of the existing tests).
+The test suite of a practice exercise should be derived from the respective `problem-specifications/exercises/<exercise-name>/canonical-data.json`.
+
+If the exercise has a `.meta/template.j2` file, its test suite is generated, so don't edit `test_<exercise-name>.R` by hand. Instead, change the template, `.meta/tests.toml` (which selects the canonical test cases) or `.meta/additional-test-cases.json` (optional test cases specific to this track), then run:
+
+```bash
+bin/generate_tests.py <exercise-name>
+```
+
+This needs Python 3.10 or later and the packages in `requirements.txt` (run `pip install -r requirements.txt`). If an exercise has a `.meta/template.txt` file instead, it explains why the tests are written by hand.
 
 ### Running tests
-To run the tests for just a single exercise, run `source('test_<exercise-name>.R')` from within the exercise's directory. Note that when testing locally you'll need to replace the first line of `test_<exercise-name>.R` (which sources `<exercise-name>.R`) with `source('example.R')`. If you do this, remember to change it back before submitting any pull requests.
+To check that the example solution for a single exercise passes its tests, run this from the root of the repository:
 
-Alternatively, to run tests for all exercises at once, simply run `source("bin/run_tests.R")`.
+```bash
+bin/verify-exercises -e <exercise-name>
+```
+
+Leave out `-e <exercise-name>` to check all exercises. The script needs [`jq`](https://jqlang.org/), and works on a temporary copy, so none of the exercise files are changed.
 
 The example solutions must pass the tests without failures. Additionally the tests should not run longer than a few seconds.
 
-In order to be accepted by Travis-CI, each exercise must be registered in `config.json`.
-
 ### Style guide
-There are a variety of R style guides in circulation and opinions on the topic can vary widely which does make it hard to settle on specific standards. Our preference is to have R code in this repository follow the [tidyverse style guide](http://style.tidyverse.org/).
+There are a variety of R style guides in circulation and opinions on the topic can vary widely which does make it hard to settle on specific standards. Our preference is to have R code in this repository follow the [tidyverse style guide](https://style.tidyverse.org/).
 
-You are thus encouraged to run [`lintr`](https://github.com/jimhester/lintr) on your R scripts before opening a [pull request](#writing-a-pull-request) in order to check that your code adheres to this style guide before submitting it for review.
+You are thus encouraged to run [`lintr`](https://github.com/r-lib/lintr) on your R scripts before opening a [pull request](#writing-a-pull-request) in order to check that your code adheres to this style guide before submitting it for review.
 
 Note however that at the moment only the following linting rules are strictly enforced:
 
-- line length should be less than 80 characters
+- line length should be no more than 150 characters
 - objects should not be in camelCase, snake_case is preferred
 - the assignment operator <- should be used
 - all commas should be followed by a space (but not preceded by one)
