@@ -35,13 +35,19 @@ run_tests() {
     local test_files
     test_files=$(jq -r '.files.test | join(" ")' .meta/config.json)
 
+    # Without NOT_CRAN, testthat skips tests when a package is missing.
     # shellcheck disable=SC2086
-    Rscript --vanilla -e '
+    NOT_CRAN=true Rscript --vanilla -e '
         suppressPackageStartupMessages(library(testthat))
         failed <- FALSE
         for (f in commandArgs(trailingOnly = TRUE)) {
             res <- as.data.frame(test_file(f, reporter = "summary"))
             if (any(res$failed > 0) || any(res$error)) failed <- TRUE
+            # Skips, or no results at all, mean the solution was not verified.
+            if (nrow(res) == 0 || any(res$skipped)) {
+                message("Tests in ", f, " were skipped or did not run.")
+                failed <- TRUE
+            }
         }
         if (failed) quit(status = 1)
     ' ${test_files}
