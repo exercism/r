@@ -44,7 +44,8 @@ See here for more information about [porting an exercise](https://exercism.org/d
 Of course you can also add a totally new exercise, but it might be a good idea to first discuss it in one of [our forums](#asking-for-help).
 
 #### Updating an exercise test suite
-Updating the test suite of an existing exercise is a special case because it usually affects all languages. See [Test suite](#test-suite) for how the tests are generated.
+Updating the test suite of an existing exercise is a special case because it usually affects all languages.
+See [Test suite](#test-suite) for how the tests are generated.
 Note that the test suite must run within a couple of seconds.
 
 ### Repository structure and conventions
