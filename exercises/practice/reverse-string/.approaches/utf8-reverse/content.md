@@ -16,7 +16,7 @@ In this approach we go via an intermediate vector of character codes: UTF-8 in t
 UTF-8 codes are just integers, which R is highly optimized to handle.
 Using codes instead of characters makes little difference for very short strings, nut by avoiding some overhead it can be significantly faster for large amounts of text.
 
-Details will be included in a Performance article (to follow soon).
+Details will be included in a Performance article (to follow).
 In summary, reversing about 24k of text was about 10x faster with UTF-8 codes than characters.
 
 ## Syntax options
