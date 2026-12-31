@@ -24,5 +24,5 @@
 - Return a vector of any orders not started.
 
 [concept-switch]: https://exercism.org/tracks/r/concepts/switch
-[concept-lapply]: https://exercism.org/tracks/r/concepts/lapply
+[concept-functional-programming]: https://exercism.org/tracks/r/concepts/functional-programming
 [print-function]: https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/print

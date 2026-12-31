@@ -168,7 +168,6 @@ There can be a small performance hit on small, single inputs, but rarely enough 
 For more complex problems, vectorization can perform very much faster than using loops.
 This is idiomatic R for a good reason.
 
-[performance-article]: https://exercism.org/tracks/r/exercises/reverse-string/articles/performance
 [split-reverse]: https://exercism.org/tracks/r/exercises/reverse-string/approaches/split-reverse
 [utf8-reverse]: https://exercism.org/tracks/r/exercises/reverse-string/approaches/utf8-reverse
 [stri-reverse]: https://exercism.org/tracks/r/exercises/reverse-string/approaches/stri-reverse
