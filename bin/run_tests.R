@@ -1,20 +1,19 @@
-# Only testing practice exercises for now
+# Test the example/exemplar solutions of all concept and practice exercises
 
-test_exercise <- function(exercise) {
+test_exercise <- function(exercise, type, solution) {
+  message("Testing ", type, " exercise: ", exercise)
+  exercise_dir <- file.path("..", "exercises", type, exercise)
   solution_file <- paste0(exercise, ".R")
   test_file <- paste0("test_", exercise, ".R")
 
-  file.copy(
-    file.path("..", "exercises/practice", exercise, ".meta/example.R"),
-    solution_file
-  )
-  file.copy(
-    file.path("..", "exercises/practice", exercise, test_file),
-    test_file
-  )
+  file.copy(file.path(exercise_dir, ".meta", solution), solution_file)
+  file.copy(file.path(exercise_dir, test_file), test_file)
 
+  # solutions are sourced into the global environment, so remove whatever they
+  # define there before testing the next exercise
+  globals <- ls(globalenv())
   source(test_file)
-  rm(list = ls())
+  rm(list = setdiff(ls(globalenv()), globals), envir = globalenv())
 }
 
 run_tests <- function() {
@@ -32,7 +31,18 @@ run_tests <- function() {
 
   # read config and test all exercises
   config <- jsonlite::fromJSON(file.path("..", "config.json"))
-  lapply(config$exercises$practice$slug, test_exercise)
+  lapply(
+    config$exercises$concept$slug,
+    test_exercise,
+    type = "concept",
+    solution = "exemplar.R"
+  )
+  lapply(
+    config$exercises$practice$slug,
+    test_exercise,
+    type = "practice",
+    solution = "example.R"
+  )
 }
 
 run_tests()

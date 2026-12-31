@@ -37,12 +37,7 @@ jobs:
           packages: |
             testthat
             jsonlite
-            dplyr
-            stringr
-            purrr
-            tibble
-            lubridate
-            forcats
+            tidyverse
 
       - name: Run exercism/r ci (runs tests) for all exercises
         run: |
