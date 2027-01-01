@@ -1,93 +1,38 @@
-library(tidyverse)
-# library(svglite)
+# Histograms of rnorm() output for three standard deviations.
+# Run from the repo root: Rscript concepts/randomness/.graphics/histograms.R
 
+source(".claude/skills/accessible-plot/scripts/exercism_plot.R")
+
+set.seed(42)
 n <- 10000
-vals <- tibble(
-  "SD = 0.5" = rnorm(n, sd = 0.5),
-  "SD = 1" = rnorm(n, sd = 1),
-  "SD = 2" = rnorm(n, sd = 2)
-  )  |>
-  pivot_longer(
-    cols = starts_with("SD = "),
-    names_to = "SD",
-    values_to = "value"
+std_devs <- c(0.5, 1, 2)
+samples <- data.frame(
+  sd = rep(std_devs, each = n),
+  value = rnorm(n * length(std_devs), mean = 0, sd = rep(std_devs, each = n))
+)
+
+p <- ggplot(samples, aes(value)) +
+  geom_histogram(binwidth = 0.25, boundary = 0, fill = "black", color = "black", linewidth = 0.3) +
+  facet_wrap(~sd, ncol = 1, axes = "all_x", axis.labels = "margins", labeller = as_labeller(\(sd) paste("sd =", sd))) +
+  scale_x_continuous(breaks = seq(-8, 8, 2)) +
+  scale_y_continuous(breaks = c(0, 1000, 2000), expand = expansion(mult = c(0, 0.05))) +
+  labs(
+    x = "Value",
+    y = "Count",
+    alt = "Three histograms of 10,000 random values from rnorm(), all centered on 0.
+      As sd increases from 0.5 to 1 to 2, the bell shape becomes lower and wider.
+      Described in the text below."
+  ) +
+  theme_exercism()
+
+save_invertible(p, "normal_histograms", dir = "concepts/randomness/.graphics", slug = "randomness", height = 8)
+
+# Figures for the text description
+print(aggregate(value ~ sd, samples, \(x) {
+  c(
+    within_1 = mean(abs(x) <= 1),
+    tallest_bar = max(table(floor(x / 0.25))),
+    min = min(x),
+    max = max(x)
   )
-
-# Default theme, bigger text, thicker plot line
-
-set_theme(theme_gray(base_size = 24))
-p <- vals |>
-  ggplot(aes(value)) + 
-  geom_freqpoly(
-    binwidth = 0.05,
-    size = 2) +
-  facet_wrap(~SD, ncol = 1) +
-  theme(rect = element_rect(fill = "transparent")) +
-  theme(legend.position = "none")
-
-ggsave(
-  plot = p,
-  filename = "random_normal.svg",
-  bg = "transparent"
-)
-
-# Dark theme
-
-set_theme(theme_dark(base_size = 24))
-
-p_dark <- vals |>
-  ggplot(aes(value)) + 
-  geom_freqpoly(
-    binwidth = 0.05,
-    size = 2,
-    color = "white") +
-  facet_wrap(~SD, ncol = 1) +
-  theme(rect = element_rect(fill = "transparent"),
-        panel.background = element_rect(fill = "transparent", colour = NA), # Transparent panel background
-        plot.background = element_rect(fill = "transparent", colour = NA),  # Transparent plot background
-        text = element_text(colour = "white", face = "bold"),
-        axis.text = element_text(colour = "white"),
-        strip.text = element_text(
-        size = 28,      # Adjust the font size as needed
-        face = "bold"   # Set the font face to bold
-        ),
-        legend.position = "none")
-
-ggsave(
-  plot = p_dark,
-  filename = "random_normal-dark.svg",
-  bg = "transparent"
-)
-
-
-# Light theme
-
-set_theme(theme_light(base_size = 24))
-
-p_light <- vals |>
-  ggplot(aes(value)) + 
-  geom_freqpoly(
-    binwidth = 0.05,
-    size = 2) +
-  facet_wrap(~SD, ncol = 1) +
-  theme(rect = element_rect(fill = "transparent"),
-        panel.background = element_rect(fill = "transparent", colour = NA), # Transparent panel background
-        plot.background = element_rect(fill = "transparent", colour = NA),  # Transparent plot background
-        strip.background = element_rect(fill = "black"),
-        strip.text = element_text(
-        size = 28,      # Adjust the font size as needed
-        face = "bold"   # Set the font face to bold
-        ),
-        legend.position = "none")
-
-ggsave(
-  plot = p_light,
-  filename = "random_normal-light.svg",
-  bg = "transparent"
-)
-
-
-
-
-
-
+}))
