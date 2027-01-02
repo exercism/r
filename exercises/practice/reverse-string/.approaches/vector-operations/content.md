@@ -24,7 +24,7 @@ test_that("a vector", {
 In fact, this is perfectly normal in R.
 However, of the other approaches discussed, only `stri_reverse()` passes the vector test.
 
-To generalize the other functions to handle vectors correctly, we need the [`lapply`][lapply] ("list apply") and `sapply` ("simplified apply") [functions][apply-functions], as in the code at the top of the page.
+To generalize the other functions to handle vectors correctly, we need the [functions][apply-functions] `lapply` ("list apply") and `sapply` ("simplified apply"), as in the code at the top of the page.
 
 Programmers unused to these functions may find the code difficult to understand.
 For clarity, we will break it down in stages, using intermediate variables that can be examined.
@@ -72,5 +72,4 @@ The `sapply()` function tries to simplify its output, rather than automatically 
 In this case, it produces a vector of character strings, which is what we need.
 
 [split-reverse]: https://exercism.org/tracks/r/exercises/reverse-string/approaches/split-reverse
-[apply-functions]: https://ademos.people.uic.edu/Chapter4.html
-[lapply]: https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html
+[apply-functions]: https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html
