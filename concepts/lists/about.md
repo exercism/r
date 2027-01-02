@@ -159,7 +159,7 @@ A `list`, like an atomic `vector`, is stored contiguously. The difference is tha
 Knowing this is rarely important for an R user, but in a polyglot community like Exercism it may be helpful to programmers familiar with other languages.
 ~~~~
 
-[ref-list]: https://mathcenter.oxford.emory.edu/site/math117/rLists/
+[ref-list]: https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Lists
 [ref-unlist]: https://www.rdocumentation.org/packages/base/versions/3.3.0/topics/unlist
 [concept-names-attribute]: https://exercism.org/tracks/r/concepts/names-attribute
 [book-atomic]: https://r4ds.had.co.nz/vectors.html#vector-basics
